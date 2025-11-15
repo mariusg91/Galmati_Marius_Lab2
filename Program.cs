@@ -1,9 +1,21 @@
+﻿using Microsoft.EntityFrameworkCore;
+using Microsoft.Extensions.DependencyInjection;
+using Galmati_Marius_Lab2.Data;
 var builder = WebApplication.CreateBuilder(args);
 
 // Add services to the container.
 builder.Services.AddRazorPages();
+builder.Services.AddDbContext<Galmati_Marius_Lab2Context>(options =>
+    options.UseSqlServer(builder.Configuration.GetConnectionString("Galmati_Marius_Lab2Context") ?? throw new InvalidOperationException("Connection string 'Galmati_Marius_Lab2Context' not found.")));
 
 var app = builder.Build();
+
+// Apply migrations automatically
+using (var scope = app.Services.CreateScope())
+{
+    var context = scope.ServiceProvider.GetRequiredService<Galmati_Marius_Lab2Context>();
+    context.Database.Migrate();
+}
 
 // Configure the HTTP request pipeline.
 if (!app.Environment.IsDevelopment())
