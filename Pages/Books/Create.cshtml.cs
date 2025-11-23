@@ -1,15 +1,17 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Threading.Tasks;
+﻿using Galmati_Marius_Lab2.Data;
+using Galmati_Marius_Lab2.Models;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
 using Microsoft.AspNetCore.Mvc.Rendering;
-using Galmati_Marius_Lab2.Data;
-using Galmati_Marius_Lab2.Models;
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Threading.Tasks;
 
 namespace Galmati_Marius_Lab2.Pages.Books
 {
+    [Authorize(Roles = "Admin")]
     public class CreateModel:BookCategoriesPageModel
     {
         private readonly Galmati_Marius_Lab2.Data.Galmati_Marius_Lab2Context _context;
